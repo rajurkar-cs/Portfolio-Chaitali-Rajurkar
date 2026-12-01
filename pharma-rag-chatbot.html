@@ -32,7 +32,8 @@
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
     .stat { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.25rem; }
     .stat .num { font-size: 2.1rem; font-weight: 700; color: #ffffff; line-height: 1.15; }
-    .stat .lbl { font-size: 0.95rem; color: #cbd5e1; margin-top: 0.35rem; line-height: 1.45; }
+    .stat .name { font-size: 0.95rem; font-weight: 600; color: #7dd3fc; margin-top: 0.2rem; }
+    .stat .lbl { font-size: 0.9rem; color: #cbd5e1; margin-top: 0.3rem; line-height: 1.45; }
 
     /* Video */
     .video-wrap { position: relative; width: 100%; padding-top: 56.25%; border-radius: 14px; overflow: hidden; border: 1px solid #334155; background: #020617; }
@@ -94,10 +95,10 @@
     <section class="mb-14">
       <h2 class="section-title">At a glance</h2>
       <div class="stats">
-        <div class="stat"><div class="num">11 of 11</div><div class="lbl">questions where the page holding the answer was retrieved</div></div>
-        <div class="stat"><div class="num">10 of 11</div><div class="lbl">answers correct, with the right page cited</div></div>
-        <div class="stat"><div class="num">98.6%</div><div class="lbl">of text recovered from a scanned page by OCR</div></div>
-        <div class="stat"><div class="num">0.45 s</div><div class="lbl">average time to answer a question</div></div>
+        <div class="stat"><div class="num">100%</div><div class="name">Retrieval accuracy</div><div class="lbl">For every test question, the system found the page that holds the answer.</div></div>
+        <div class="stat"><div class="num">90.9%</div><div class="name">Answer accuracy</div><div class="lbl">10 of 11 answers were correct and cited the right page.</div></div>
+        <div class="stat"><div class="num">98.6%</div><div class="name">OCR accuracy</div><div class="lbl">Share of text correctly read from a scanned page.</div></div>
+        <div class="stat"><div class="num">0.45 s</div><div class="name">Response time</div><div class="lbl">Average time from question to cited answer.</div></div>
       </div>
       <p class="muted mt-4">Evaluated on a 10-page supplier packet that spans seven document types. The full method is described below.</p>
     </section>
