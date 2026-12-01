@@ -7,105 +7,131 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #0f172a;
-      color: #e2e8f0;
-      margin: 0;
-      line-height: 1.6;
-    }
+    body { font-family: 'Poppins', sans-serif; background-color: #0f172a; color: #e2e8f0; margin: 0; line-height: 1.7; }
     header {
       background: radial-gradient(circle at top right, #0e7490, #0f172a);
-      padding: 4rem 10%;
+      padding: 4rem 10% 3rem;
       border-bottom: 2px solid #38bdf8;
       box-shadow: 0 4px 30px rgba(56, 189, 248, 0.15);
     }
-    .section-title {
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-bottom: 1.25rem;
-      color: #7dd3fc;
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 0.5rem;
-    }
-    .glass-panel {
-      background: rgba(30, 41, 59, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-    .video-wrap {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #334155;
-      background: #020617;
-    }
+    .eyebrow { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7dd3fc; font-weight: 600; }
+    .section-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; color: #ffffff; }
+    .section-title span { color: #38bdf8; }
+    .lead { font-size: 1.05rem; color: #cbd5e1; }
+    .panel { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.5rem; }
+
+    /* Example Q&A */
+    .qa-row { display: grid; grid-template-columns: 90px 1fr; gap: 1rem; align-items: start; }
+    .qa-row + .qa-row { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #1e293b; }
+    .qa-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #7dd3fc; padding-top: 0.2rem; }
+    .qa-q { color: #e2e8f0; font-size: 1.05rem; }
+    .qa-a { color: #ffffff; font-size: 1.15rem; font-weight: 600; }
+    .cite { display: inline-block; margin-left: 0.5rem; font-size: 0.85rem; font-weight: 600; color: #0f172a; background: #7dd3fc; border-radius: 999px; padding: 0.1rem 0.65rem; vertical-align: middle; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+    .stat { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.25rem; }
+    .stat .num { font-size: 2.1rem; font-weight: 700; color: #ffffff; line-height: 1.15; }
+    .stat .lbl { font-size: 0.95rem; color: #cbd5e1; margin-top: 0.35rem; line-height: 1.45; }
+
+    /* Video */
+    .video-wrap { position: relative; width: 100%; padding-top: 56.25%; border-radius: 14px; overflow: hidden; border: 1px solid #334155; background: #020617; }
     .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
-    .stat { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.1rem 1.25rem; }
-    .stat .num { font-size: 2rem; font-weight: 700; color: #ffffff; line-height: 1.2; }
-    .stat .lbl { font-size: 0.85rem; color: #94a3b8; }
-    .shot { border: 1px solid #334155; border-radius: 10px; width: 100%; display: block; }
-    .caption { font-size: 0.9rem; color: #94a3b8; margin-top: 0.5rem; }
-    .btn {
-      display: inline-block; text-decoration: none; font-weight: 600;
-      padding: 0.6rem 1.1rem; border-radius: 6px; border: 2px solid #38bdf8; color: #ffffff;
-    }
-    .btn:hover { background: #38bdf8; color: #0f172a; }
+
+    /* Screenshot figures */
+    .figure { display: grid; grid-template-columns: 3fr 2fr; gap: 1.75rem; align-items: center; }
+    .figure img { width: 100%; display: block; border-radius: 10px; border: 1px solid #334155; transition: border-color .2s; }
+    .figure a:hover img { border-color: #38bdf8; }
+    .figure h3 { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin-bottom: 0.5rem; }
+    .figure p { font-size: 1rem; color: #cbd5e1; }
+    .figure .hint { font-size: 0.85rem; color: #94a3b8; margin-top: 0.75rem; }
+    @media (max-width: 768px) { .figure { grid-template-columns: 1fr; } .qa-row { grid-template-columns: 1fr; gap: 0.25rem; } }
+
+    /* Evaluation table */
+    table.eval { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+    table.eval th { text-align: left; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: #7dd3fc; font-weight: 600; padding: 0.6rem 0.75rem; border-bottom: 1px solid #334155; }
+    table.eval td { padding: 0.75rem; border-bottom: 1px solid #1e293b; color: #cbd5e1; vertical-align: top; }
+    table.eval td:first-child { color: #ffffff; font-weight: 600; white-space: nowrap; }
+    table.eval td.res { color: #ffffff; font-weight: 700; white-space: nowrap; }
+
+    .callout { border-left: 3px solid #38bdf8; background: rgba(14, 116, 144, 0.15); border-radius: 0 10px 10px 0; padding: 1.1rem 1.25rem; }
+    .callout h3 { font-size: 1.1rem; font-weight: 700; color: #ffffff; margin-bottom: 0.4rem; }
+    .callout p { color: #cbd5e1; }
     ul.plain { list-style: disc; padding-left: 1.25rem; }
-    ul.plain li { margin-bottom: 0.4rem; color: #cbd5e1; }
+    ul.plain li { margin-bottom: 0.5rem; color: #cbd5e1; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 600; padding: 0.65rem 1.15rem; border-radius: 6px; border: 2px solid #38bdf8; color: #ffffff; }
+    .btn:hover { background: #38bdf8; color: #0f172a; }
+    .muted { font-size: 0.9rem; color: #94a3b8; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="max-w-5xl mx-auto">
-      <h1 class="text-4xl md:text-5xl font-bold mb-4 text-white">Pharma Document Q&amp;A Chatbot (RAG)</h1>
-      <p class="text-xl text-sky-200 mb-6">Extern project · Pfizer Supply Chain Document Processing Externship · Apr–Jun 2026</p>
-      <p class="text-lg text-white" style="max-width: 46rem;">A chatbot that answers questions over pharma supplier documents and shows the exact page each answer came from.</p>
+      <p class="eyebrow mb-3">Extern project · Pfizer Supply Chain Document Processing Externship · Apr–Jun 2026</p>
+      <h1 class="text-4xl md:text-5xl font-bold mb-5 text-white">Pharma Document Q&amp;A Chatbot</h1>
+      <p class="text-xl text-sky-100" style="max-width: 44rem;">Ask a question about a supplier document and get an answer you can verify. Every response points to the exact page it came from.</p>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-10">
+  <main class="max-w-5xl mx-auto px-4 py-12">
 
-    <section class="mb-12">
+    <!-- Example -->
+    <section class="mb-14">
+      <div class="panel">
+        <div class="qa-row">
+          <div class="qa-label">Question</div>
+          <div class="qa-q">What is the recommended storage temperature for AKTA ready flow kits?</div>
+        </div>
+        <div class="qa-row">
+          <div class="qa-label">Answer</div>
+          <div class="qa-a">Above +5 °C <span class="cite">Cover Letter · page 1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- At a glance -->
+    <section class="mb-14">
+      <h2 class="section-title">At a glance</h2>
       <div class="stats">
-        <div class="stat"><div class="num">100%</div><div class="lbl">Right page found in the top 5 results</div></div>
-        <div class="stat"><div class="num">90.9%</div><div class="lbl">Correct answers (10 of 11)</div></div>
-        <div class="stat"><div class="num">98.6%</div><div class="lbl">OCR text match on a test scan</div></div>
-        <div class="stat"><div class="num">0.45 s</div><div class="lbl">Average time per answer</div></div>
+        <div class="stat"><div class="num">11 of 11</div><div class="lbl">questions where the page holding the answer was retrieved</div></div>
+        <div class="stat"><div class="num">10 of 11</div><div class="lbl">answers correct, with the right page cited</div></div>
+        <div class="stat"><div class="num">98.6%</div><div class="lbl">of text recovered from a scanned page by OCR</div></div>
+        <div class="stat"><div class="num">0.45 s</div><div class="lbl">average time to answer a question</div></div>
       </div>
-      <p class="caption mt-3">Measured on one 10-page supplier document with 11 test questions, each with its correct page marked in advance. Also: Recall@5 95.5%, MRR 0.87, citation accuracy 90.9%, page classification 10 of 10.</p>
+      <p class="muted mt-4">Evaluated on a 10-page supplier packet that spans seven document types. The full method is described below.</p>
     </section>
 
-    <section class="mb-12">
-      <h2 class="section-title">Demo</h2>
-      <div class="video-wrap">
-        <iframe src="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/preview" allow="autoplay; fullscreen" allowfullscreen title="Pharma RAG chatbot demo video"></iframe>
-      </div>
-      <p class="caption">About 3:41. If the video doesn't load, <a href="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/view" target="_blank" class="text-sky-300 underline">open it in Google Drive</a>.</p>
-    </section>
-
-    <section class="mb-12">
-      <h2 class="section-title">What it does</h2>
-      <p class="text-lg text-gray-300">
-        Supply chain teams work with a mix of scanned and digital supplier documents, and finding one answer can mean reading through many pages. This chatbot reads each document, labels every page by document type, and answers questions using only those pages. Every answer cites its source page, so it can be checked against the original.
+    <!-- Why -->
+    <section class="mb-14">
+      <h2 class="section-title">Why it matters</h2>
+      <p class="lead">
+        A supplier packet bundles cover letters, certificates of quality, packaging specifications and compliance declarations. Some pages are digital, others are scans with no text layer. A routine question, such as a storage temperature or an expiry date, usually has its answer on a single page. In a regulated industry, an answer without a source can't be used, so the system was built around one rule: every answer must cite the page it came from.
       </p>
     </section>
 
-    <section class="mb-12">
+    <!-- Demo -->
+    <section class="mb-14">
+      <h2 class="section-title">Demo</h2>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/preview" allow="autoplay; fullscreen" allowfullscreen title="Pharma document chatbot demo video"></iframe>
+      </div>
+      <p class="muted mt-2">3 minutes 41 seconds. If the video doesn't load, <a href="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/view" target="_blank" class="text-sky-300 underline">open it in Google Drive</a>.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-14">
       <h2 class="section-title">How it works</h2>
-      <div class="glass-panel">
+      <p class="lead mb-6">
+        On upload, each page is read (with OCR when it is a scan), labeled by document type and indexed. When a question comes in, the three most relevant pages are retrieved and passed to the language model with a single instruction: answer only from these pages, and cite them.
+      </p>
+      <div class="panel">
         <svg viewBox="0 0 1000 330" width="100%" role="img" aria-label="Architecture: each uploaded PDF is read with PyMuPDF or Tesseract OCR, each page is classified by an LLM, tagged with metadata, embedded and indexed. For each question, the top 3 pages are retrieved, a citation prompt is built, and an LLM writes an answer with citations, similarity scores and a confidence score." style="display:block; font-family: 'Poppins', sans-serif;">
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/>
             </marker>
           </defs>
-
           <text x="20" y="28" font-size="15" fill="#7dd3fc" font-weight="700">1 · Prepare a document</text>
           <text x="980" y="28" font-size="13" fill="#64748b" text-anchor="end">once per uploaded PDF</text>
           <text x="20" y="218" font-size="15" fill="#7dd3fc" font-weight="700">2 · Answer a question</text>
@@ -181,59 +207,84 @@
       </div>
     </section>
 
-    <section class="mb-12">
+    <!-- In action -->
+    <section class="mb-14">
       <h2 class="section-title">In action</h2>
-      <div class="mb-8">
-        <img class="shot" src="images/pharma-rag-answer.jpg" alt="Chatbot screen: a supplier PDF is classified into 7 document types, and the question about storage temperature is answered with a cited page, similarity scores, and an 80.7% confidence score." loading="lazy">
-        <p class="caption">A storage-temperature question answered from the cover letter. The left panel shows the 10 pages classified into 7 document types; the bottom shows the three pages used, their similarity scores, and an 80.7% confidence score. Confidence is the average match score of the retrieved pages, not the probability that the answer is right.</p>
+      <div class="figure mb-10">
+        <a href="images/pharma-rag-answer.jpg" target="_blank"><img src="images/pharma-rag-answer.jpg" alt="Chatbot screen: the supplier packet classified into seven document types, and a storage-temperature question answered with a cited page and the three source pages listed below." loading="lazy"></a>
+        <div>
+          <h3>A grounded answer</h3>
+          <p>On upload, the 10-page packet is sorted into seven document types (left). The storage question is answered from the cover letter, and the panel underneath lists the three pages the model consulted, each with its similarity score.</p>
+          <p class="hint">Click the image to view full size.</p>
+        </div>
       </div>
-      <div>
-        <img class="shot" src="images/pharma-rag-ambiguous.jpg" alt="Chatbot screen: a vague question about the expiration date is answered for both kits, each with its own cited page." loading="lazy">
-        <p class="caption">"What is the expiration date?" The document has two lots, so the chatbot gives both, each with its own cited page. Confidence is lower (60.8%) because the question is ambiguous.</p>
+      <div class="figure">
+        <a href="images/pharma-rag-ambiguous.jpg" target="_blank"><img src="images/pharma-rag-ambiguous.jpg" alt="Chatbot screen: the question about the expiration date is answered for both kits, each with its own cited page." loading="lazy"></a>
+        <div>
+          <h3>An ambiguous question</h3>
+          <p>"What is the expiration date?" has two valid answers, because the packet covers two lots. Rather than guess, the chatbot returns both, each with its own citation, and reports lower confidence (60.8% versus 80.7%).</p>
+          <p class="hint">Click the image to view full size.</p>
+        </div>
       </div>
     </section>
 
-    <section class="mb-12">
-      <h2 class="section-title">The one miss</h2>
-      <p class="text-gray-300">
-        One question asked where the AKTA ready assemblies are manufactured. The chatbot answered Westborough; the correct answer is Eysins. The right page was ranked 4th, but only the top 3 pages are sent to the LLM, so it never saw the answer. That points directly to the first fix below.
+    <!-- Evaluation -->
+    <section class="mb-14">
+      <h2 class="section-title">How I tested it</h2>
+      <p class="lead mb-6">
+        I wrote 11 questions about the packet and marked in advance which page holds each answer. That made it possible to score retrieval and answering separately: did the system find the right page, and did the model then answer correctly from it?
       </p>
+      <div class="panel" style="overflow-x: auto;">
+        <table class="eval">
+          <thead><tr><th>Measure</th><th>Result</th><th>What it shows</th></tr></thead>
+          <tbody>
+            <tr><td>Page found</td><td class="res">11 of 11</td><td>For every question, the page with the answer was among the top five retrieved.</td></tr>
+            <tr><td>Recall@5</td><td class="res">95.5%</td><td>Some answers span two pages; almost all of those pages were retrieved too.</td></tr>
+            <tr><td>Ranking (MRR)</td><td class="res">0.87</td><td>The right page was usually ranked first.</td></tr>
+            <tr><td>Correct answer</td><td class="res">10 of 11</td><td>The answer contained the correct value.</td></tr>
+            <tr><td>Correct citation</td><td class="res">10 of 11</td><td>The cited page actually contains the answer.</td></tr>
+            <tr><td>Page labels</td><td class="res">10 of 10</td><td>Every page was assigned the correct document type.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted mt-3">The confidence score shown in the app is the average similarity of the retrieved pages. It measures how closely those pages match the question; it is not a probability that the answer is correct.</p>
+
+      <div class="callout mt-8">
+        <h3>Testing the test</h3>
+        <p>The first automated score was 54.5%. Reading the answers one by one showed that most of the "misses" were correct: the checker had rejected a date written in a different format and a pressure given in different units. I rewrote the checker to normalize dates and units (5 MPa = 5,000 kPa = 50 bar) and to verify citations, and the score rose to 90.9%. Fixing the checker, rather than re-scoring by hand, keeps the result reproducible.</p>
+      </div>
     </section>
 
-    <section class="mb-12">
-      <h2 class="section-title">What I learned</h2>
-      <p class="text-gray-300 mb-3">
-        My first automated score was 54.5%. Reading the answers showed most "misses" were actually correct: the checker rejected a date written a different way and a value in different units. I rebuilt the checker to normalize dates and units (5 MPa = 5000 kPa = 50 bar) and to validate citations, and the score became 90.9%. I fixed the checker itself instead of re-scoring by hand, so the number is reproducible.
+    <!-- Miss and next steps -->
+    <section class="mb-14">
+      <h2 class="section-title">The one miss, and what comes next</h2>
+      <p class="lead mb-6">
+        Asked where the AKTA ready assemblies are manufactured, the chatbot answered Westborough; the packet says Eysins. The correct page ranked fourth, and only the top three pages reach the model, so it never saw the answer. The fix is in retrieval, not in the model.
       </p>
-      <p class="text-gray-300">
-        All model calls went through one wrapper function, so switching the LLM provider from Hugging Face to Groq was a one-cell change.
-      </p>
-    </section>
-
-    <section class="mb-12">
-      <h2 class="section-title">Limits and next steps</h2>
       <ul class="plain">
-        <li>Only 11 questions on one 10-page document, so the numbers are indicative, not general.</li>
-        <li>OCR was tested on a clean synthetic scan, not real noisy scans.</li>
-        <li>The index lives in memory; production would need a persistent vector database.</li>
-        <li><strong>Next:</strong> hybrid keyword (BM25) and vector search with a reranker, sending the top 5 pages to the LLM; filters by document type; a larger held-out test set that includes unanswerable questions.</li>
+        <li><strong class="text-white">Better retrieval:</strong> combine keyword (BM25) and vector search, re-rank a wider set of candidates, and pass five pages to the model.</li>
+        <li><strong class="text-white">Filters by document type,</strong> so a question about expiry dates looks at certificates of quality first.</li>
+        <li><strong class="text-white">A larger, held-out test set,</strong> including questions the documents cannot answer.</li>
+        <li><strong class="text-white">Production readiness:</strong> a persistent vector database in place of the in-memory index, and OCR tested on real, noisy scans.</li>
       </ul>
+      <p class="muted mt-4">Scope: one 10-page packet and 11 questions. The results are a strong signal, not a benchmark.</p>
     </section>
 
+    <!-- Built with -->
     <section class="mb-12">
       <h2 class="section-title">Built with</h2>
-      <p class="text-gray-300 mb-5">Python, PyMuPDF, Tesseract OCR, LlamaIndex, BGE-small embeddings, gpt-oss-20b via Groq, Gradio, Google Colab</p>
+      <p class="lead mb-5">Python · PyMuPDF · Tesseract OCR · LlamaIndex · BGE-small embeddings · gpt-oss-20b via Groq · Gradio · Google Colab</p>
+      <p class="muted mb-5">Every model call goes through one wrapper function, so switching from Hugging Face to Groq meant changing a single notebook cell.</p>
       <a class="btn" href="https://colab.research.google.com/drive/1Jy3vdXWPsrMxEeoFoGwKtRb2zf9gGShc" target="_blank">📓 View Notebook</a>
     </section>
 
-    <p class="text-sm text-gray-500">This was an Extern program project, not employment with Pfizer. The program's sample documents are not published here.</p>
+    <p class="muted">Built as part of an Extern program. This was not employment with Pfizer, and the program's sample documents are not published here.</p>
 
     <div class="text-left mt-10 border-t border-slate-800 pt-6">
       <a href="index.html" class="text-sky-400 hover:text-white transition duration-200 font-semibold flex items-center gap-2">
         <span>&larr;</span> Back to Portfolio Home
       </a>
     </div>
-
   </main>
 
   <footer class="text-center p-6 border-t border-slate-800 text-sm text-slate-500 bg-slate-900 mt-12">
