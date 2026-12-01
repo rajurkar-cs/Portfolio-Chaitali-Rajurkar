@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pharma Document Q&amp;A Chatbot (RAG) | Chaitali Rajurkar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: radial-gradient(circle at top right, #0e7490, #0f172a);
+      padding: 4rem 10%;
+      border-bottom: 2px solid #38bdf8;
+      box-shadow: 0 4px 30px rgba(56, 189, 248, 0.15);
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      color: #7dd3fc;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 0.5rem;
+    }
+    .glass-panel {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      background: #020617;
+    }
+    .video-wrap iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .step {
+      background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+      padding: 0.6rem 0.9rem; font-size: 0.9rem; font-weight: 600; color: #e2e8f0;
+    }
+    .step small { display: block; font-weight: 400; color: #94a3b8; font-size: 0.75rem; }
+    .arrow { color: #38bdf8; font-weight: 700; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+    .stat { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1rem 1.25rem; }
+    .stat .num { font-size: 1.8rem; font-weight: 700; color: #ffffff; line-height: 1.2; }
+    .stat .lbl { font-size: 0.85rem; color: #94a3b8; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600;
+      padding: 0.6rem 1.1rem; border-radius: 6px; border: 2px solid #38bdf8; color: #ffffff;
+    }
+    .btn:hover { background: #38bdf8; color: #0f172a; }
+    ul.plain { list-style: disc; padding-left: 1.25rem; }
+    ul.plain li { margin-bottom: 0.4rem; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 text-white">Pharma Document Q&amp;A Chatbot (RAG)</h1>
+      <p class="text-xl text-sky-200">Extern project · Pfizer Supply Chain Document Processing Externship · Apr–Jun 2026</p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10">
+
+    <section class="mb-12">
+      <h2 class="section-title">Demo</h2>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/preview" allow="autoplay; fullscreen" allowfullscreen title="Pharma RAG chatbot demo video"></iframe>
+      </div>
+      <p class="text-sm text-gray-400 mt-2">About 3:40. If the video doesn't load, <a href="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/view" target="_blank" class="text-sky-300 underline">open it in Google Drive</a>.</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="section-title">What it does</h2>
+      <p class="text-lg text-gray-300">
+        Supply chain teams work with a mix of scanned and digital supplier documents, and finding one answer can mean reading through many pages. I built a chatbot that answers questions over these documents and cites the exact source page, so every answer can be checked against the original.
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="section-title">How it works</h2>
+      <div class="glass-panel">
+        <div class="flow">
+          <div class="step">PDF documents<small>scanned or digital</small></div>
+          <span class="arrow">→</span>
+          <div class="step">OCR if scanned<small>Tesseract</small></div>
+          <span class="arrow">→</span>
+          <div class="step">Tag document type<small>per page</small></div>
+          <span class="arrow">→</span>
+          <div class="step">Embed &amp; index<small>BGE, LlamaIndex</small></div>
+          <span class="arrow">→</span>
+          <div class="step">Retrieve top pages<small>vector search</small></div>
+          <span class="arrow">→</span>
+          <div class="step">Answer with citations<small>LLM via Groq</small></div>
+          <span class="arrow">→</span>
+          <div class="step">Chat interface<small>Gradio</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="section-title">Results</h2>
+      <p class="text-gray-300 mb-4">Tested on 11 questions, each with a known answer page.</p>
+      <div class="stats">
+        <div class="stat"><div class="num">100%</div><div class="lbl">Right page in top 5 (Hit Rate@5)</div></div>
+        <div class="stat"><div class="num">95.5%</div><div class="lbl">Recall@5</div></div>
+        <div class="stat"><div class="num">0.87</div><div class="lbl">MRR</div></div>
+        <div class="stat"><div class="num">90.9%</div><div class="lbl">Correct answers (10 of 11)</div></div>
+        <div class="stat"><div class="num">90.9%</div><div class="lbl">Correct citations</div></div>
+        <div class="stat"><div class="num">98.6%</div><div class="lbl">OCR text match on a test scan</div></div>
+        <div class="stat"><div class="num">~0.45 s</div><div class="lbl">Per answer</div></div>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="section-title">Limits and next steps</h2>
+      <ul class="plain">
+        <li>The test set is small (11 questions). Next: about 50 questions, with a held-out set.</li>
+        <li>One question about a facility was answered incorrectly.</li>
+        <li>OCR was tested on a clean synthetic scan. Next: real scanned documents with noise and skew.</li>
+      </ul>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="section-title">Built with</h2>
+      <p class="text-gray-300 mb-5">Python, LlamaIndex, Tesseract OCR, BGE embeddings, Groq, Gradio, Google Colab</p>
+      <a class="btn" href="https://colab.research.google.com/drive/1Jy3vdXWPsrMxEeoFoGwKtRb2zf9gGShc" target="_blank">📓 View Notebook</a>
+    </section>
+
+    <p class="text-sm text-gray-500">This was an Extern program project, not employment with Pfizer. The program's sample documents are not published here.</p>
+
+    <div class="text-left mt-10 border-t border-slate-800 pt-6">
+      <a href="index.html" class="text-sky-400 hover:text-white transition duration-200 font-semibold flex items-center gap-2">
+        <span>&larr;</span> Back to Portfolio Home
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="text-center p-6 border-t border-slate-800 text-sm text-slate-500 bg-slate-900 mt-12">
+    &copy; 2026 Chaitali Rajurkar. All rights reserved. | Master of Science in Artificial Intelligence Artifact
+  </footer>
+
+</body>
+</html>
