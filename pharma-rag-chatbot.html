@@ -95,21 +95,78 @@
     <section class="mb-12">
       <h2 class="section-title">How it works</h2>
       <div class="glass-panel">
-        <div class="flow">
-          <div class="step">PDF documents<small>scanned or digital</small></div>
-          <span class="arrow">→</span>
-          <div class="step">OCR if scanned<small>Tesseract</small></div>
-          <span class="arrow">→</span>
-          <div class="step">Tag document type<small>per page</small></div>
-          <span class="arrow">→</span>
-          <div class="step">Embed &amp; index<small>BGE, LlamaIndex</small></div>
-          <span class="arrow">→</span>
-          <div class="step">Retrieve top pages<small>vector search</small></div>
-          <span class="arrow">→</span>
-          <div class="step">Answer with citations<small>LLM via Groq</small></div>
-          <span class="arrow">→</span>
-          <div class="step">Chat interface<small>Gradio</small></div>
-        </div>
+        <svg viewBox="0 0 1000 312" width="100%" role="img" aria-label="Architecture: documents are OCR'd, tagged, embedded and indexed once; each question is embedded, matched to the top pages in the index, and answered by an LLM with page citations." style="display:block; font-family: 'Poppins', sans-serif;">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/>
+            </marker>
+          </defs>
+
+          <!-- Stage labels -->
+          <text x="20" y="28" font-size="15"><tspan fill="#7dd3fc" font-weight="700">1 · Prepare the documents</tspan><tspan fill="#64748b" font-size="13" dx="12">done once for each document</tspan></text>
+          <text x="20" y="208" font-size="15"><tspan fill="#7dd3fc" font-weight="700">2 · Answer a question</tspan><tspan fill="#64748b" font-size="13" dx="12">for every question asked</tspan></text>
+
+          <!-- Row 1 boxes -->
+          <g font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">
+            <rect x="20"  y="45" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="100" y="77">Supplier PDFs</text>
+            <text x="100" y="98" font-size="12" font-weight="400" fill="#94a3b8">scanned + digital</text>
+
+            <rect x="220" y="45" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="300" y="77">Read the text</text>
+            <text x="300" y="98" font-size="12" font-weight="400" fill="#94a3b8">Tesseract, if scanned</text>
+
+            <rect x="420" y="45" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="500" y="77">Tag each page</text>
+            <text x="500" y="98" font-size="12" font-weight="400" fill="#94a3b8">by document type</text>
+
+            <rect x="620" y="45" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="700" y="77">Embed pages</text>
+            <text x="700" y="98" font-size="12" font-weight="400" fill="#94a3b8">BGE embeddings</text>
+
+            <rect x="820" y="45" width="160" height="72" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+            <text x="900" y="77">Vector index</text>
+            <text x="900" y="98" font-size="12" font-weight="400" fill="#bae6fd">LlamaIndex</text>
+          </g>
+
+          <!-- Row 2 boxes -->
+          <g font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">
+            <rect x="20"  y="225" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="100" y="257">Ask in chat</text>
+            <text x="100" y="278" font-size="12" font-weight="400" fill="#94a3b8">Gradio interface</text>
+
+            <rect x="220" y="225" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="300" y="257">Embed question</text>
+            <text x="300" y="278" font-size="12" font-weight="400" fill="#94a3b8">same BGE model</text>
+
+            <rect x="420" y="225" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="500" y="257">Find top pages</text>
+            <text x="500" y="278" font-size="12" font-weight="400" fill="#94a3b8">vector search</text>
+
+            <rect x="620" y="225" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="700" y="257">Write the answer</text>
+            <text x="700" y="278" font-size="12" font-weight="400" fill="#94a3b8">LLM via Groq</text>
+
+            <rect x="820" y="225" width="160" height="72" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+            <text x="900" y="257">Answer + page</text>
+            <text x="900" y="278" font-size="12" font-weight="400" fill="#bae6fd">cites the source page</text>
+          </g>
+
+          <!-- Row arrows -->
+          <g stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#ah)">
+            <line x1="182" y1="81" x2="216" y2="81"/>
+            <line x1="382" y1="81" x2="416" y2="81"/>
+            <line x1="582" y1="81" x2="616" y2="81"/>
+            <line x1="782" y1="81" x2="816" y2="81"/>
+            <line x1="182" y1="261" x2="216" y2="261"/>
+            <line x1="382" y1="261" x2="416" y2="261"/>
+            <line x1="582" y1="261" x2="616" y2="261"/>
+            <line x1="782" y1="261" x2="816" y2="261"/>
+            <!-- Index feeds the search -->
+            <path d="M900,119 L900,160 L500,160 L500,221" stroke-dasharray="5 4"/>
+          </g>
+          <text x="700" y="153" fill="#7dd3fc" font-size="12" text-anchor="middle">searches the index</text>
+        </svg>
       </div>
     </section>
 
