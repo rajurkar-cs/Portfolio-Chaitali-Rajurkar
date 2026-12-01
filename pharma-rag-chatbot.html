@@ -43,20 +43,13 @@
       border: 1px solid #334155;
       background: #020617;
     }
-    .video-wrap iframe {
-      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
-    }
-    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-    .step {
-      background: #1e293b; border: 1px solid #334155; border-radius: 8px;
-      padding: 0.6rem 0.9rem; font-size: 0.9rem; font-weight: 600; color: #e2e8f0;
-    }
-    .step small { display: block; font-weight: 400; color: #94a3b8; font-size: 0.75rem; }
-    .arrow { color: #38bdf8; font-weight: 700; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
-    .stat { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1rem 1.25rem; }
-    .stat .num { font-size: 1.8rem; font-weight: 700; color: #ffffff; line-height: 1.2; }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+    .stat { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.1rem 1.25rem; }
+    .stat .num { font-size: 2rem; font-weight: 700; color: #ffffff; line-height: 1.2; }
     .stat .lbl { font-size: 0.85rem; color: #94a3b8; }
+    .shot { border: 1px solid #334155; border-radius: 10px; width: 100%; display: block; }
+    .caption { font-size: 0.9rem; color: #94a3b8; margin-top: 0.5rem; }
     .btn {
       display: inline-block; text-decoration: none; font-weight: 600;
       padding: 0.6rem 1.1rem; border-radius: 6px; border: 2px solid #38bdf8; color: #ffffff;
@@ -71,116 +64,132 @@
   <header>
     <div class="max-w-5xl mx-auto">
       <h1 class="text-4xl md:text-5xl font-bold mb-4 text-white">Pharma Document Q&amp;A Chatbot (RAG)</h1>
-      <p class="text-xl text-sky-200">Extern project · Pfizer Supply Chain Document Processing Externship · Apr–Jun 2026</p>
+      <p class="text-xl text-sky-200 mb-6">Extern project · Pfizer Supply Chain Document Processing Externship · Apr–Jun 2026</p>
+      <p class="text-lg text-white" style="max-width: 46rem;">A chatbot that answers questions over pharma supplier documents and shows the exact page each answer came from.</p>
     </div>
   </header>
 
   <main class="max-w-5xl mx-auto px-4 py-10">
 
     <section class="mb-12">
+      <div class="stats">
+        <div class="stat"><div class="num">100%</div><div class="lbl">Right page found in the top 5 results</div></div>
+        <div class="stat"><div class="num">90.9%</div><div class="lbl">Correct answers (10 of 11)</div></div>
+        <div class="stat"><div class="num">98.6%</div><div class="lbl">OCR text match on a test scan</div></div>
+        <div class="stat"><div class="num">0.45 s</div><div class="lbl">Average time per answer</div></div>
+      </div>
+      <p class="caption mt-3">Measured on 11 test questions, each with a known answer page. Also: Recall@5 95.5%, MRR 0.87, citation accuracy 90.9%, page classification 10 of 10.</p>
+    </section>
+
+    <section class="mb-12">
       <h2 class="section-title">Demo</h2>
       <div class="video-wrap">
         <iframe src="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/preview" allow="autoplay; fullscreen" allowfullscreen title="Pharma RAG chatbot demo video"></iframe>
       </div>
-      <p class="text-sm text-gray-400 mt-2">About 3:40. If the video doesn't load, <a href="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/view" target="_blank" class="text-sky-300 underline">open it in Google Drive</a>.</p>
+      <p class="caption">About 3:40. If the video doesn't load, <a href="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/view" target="_blank" class="text-sky-300 underline">open it in Google Drive</a>.</p>
     </section>
 
     <section class="mb-12">
       <h2 class="section-title">What it does</h2>
       <p class="text-lg text-gray-300">
-        Supply chain teams work with a mix of scanned and digital supplier documents, and finding one answer can mean reading through many pages. I built a chatbot that answers questions over these documents and cites the exact source page, so every answer can be checked against the original.
+        Supply chain teams work with a mix of scanned and digital supplier documents, and finding one answer can mean reading through many pages. This chatbot reads each document, labels every page by document type, and answers questions using only those pages. Every answer cites its source page, so it can be checked against the original.
       </p>
     </section>
 
     <section class="mb-12">
       <h2 class="section-title">How it works</h2>
       <div class="glass-panel">
-        <svg viewBox="0 0 1000 312" width="100%" role="img" aria-label="Architecture: documents are OCR'd, tagged, embedded and indexed once; each question is embedded, matched to the top pages in the index, and answered by an LLM with page citations." style="display:block; font-family: 'Poppins', sans-serif;">
+        <svg viewBox="0 0 1000 330" width="100%" role="img" aria-label="Architecture: each uploaded PDF is read with PyMuPDF or Tesseract OCR, each page is classified by an LLM, tagged with metadata, embedded and indexed. For each question, the top 3 pages are retrieved, a citation prompt is built, and an LLM writes an answer with citations, similarity scores and a confidence score." style="display:block; font-family: 'Poppins', sans-serif;">
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/>
             </marker>
           </defs>
 
-          <!-- Stage labels -->
-          <text x="20" y="28" font-size="15"><tspan fill="#7dd3fc" font-weight="700">1 · Prepare the documents</tspan><tspan fill="#64748b" font-size="13" dx="12">done once for each document</tspan></text>
-          <text x="20" y="208" font-size="15"><tspan fill="#7dd3fc" font-weight="700">2 · Answer a question</tspan><tspan fill="#64748b" font-size="13" dx="12">for every question asked</tspan></text>
+          <text x="20" y="28" font-size="15" fill="#7dd3fc" font-weight="700">1 · Prepare a document</text>
+          <text x="980" y="28" font-size="13" fill="#64748b" text-anchor="end">once per uploaded PDF</text>
+          <text x="20" y="218" font-size="15" fill="#7dd3fc" font-weight="700">2 · Answer a question</text>
+          <text x="980" y="218" font-size="13" fill="#64748b" text-anchor="end">for every question asked</text>
 
-          <!-- Row 1 boxes -->
           <g font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">
-            <rect x="20"  y="45" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
-            <text x="100" y="77">Supplier PDFs</text>
-            <text x="100" y="98" font-size="12" font-weight="400" fill="#94a3b8">scanned + digital</text>
+            <rect x="20"  y="45" width="160" height="82" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="100" y="76">PDF upload</text>
+            <text x="100" y="97" font-size="12" font-weight="400" fill="#94a3b8">digital or scanned</text>
+            <text x="100" y="113" font-size="12" font-weight="400" fill="#94a3b8">Gradio interface</text>
 
-            <rect x="220" y="45" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
-            <text x="300" y="77">Read the text</text>
-            <text x="300" y="98" font-size="12" font-weight="400" fill="#94a3b8">Tesseract, if scanned</text>
+            <rect x="220" y="45" width="160" height="82" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="300" y="76">Read the text</text>
+            <text x="300" y="97" font-size="12" font-weight="400" fill="#94a3b8">PyMuPDF; Tesseract OCR</text>
+            <text x="300" y="113" font-size="12" font-weight="400" fill="#94a3b8">if a page has no text</text>
 
-            <rect x="420" y="45" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
-            <text x="500" y="77">Tag each page</text>
-            <text x="500" y="98" font-size="12" font-weight="400" fill="#94a3b8">by document type</text>
+            <rect x="420" y="45" width="160" height="82" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="500" y="76">Classify pages</text>
+            <text x="500" y="97" font-size="12" font-weight="400" fill="#94a3b8">LLM labels each page</text>
+            <text x="500" y="113" font-size="12" font-weight="400" fill="#94a3b8">by document type</text>
 
-            <rect x="620" y="45" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
-            <text x="700" y="77">Embed pages</text>
-            <text x="700" y="98" font-size="12" font-weight="400" fill="#94a3b8">BGE embeddings</text>
+            <rect x="620" y="45" width="160" height="82" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="700" y="76">Tag metadata</text>
+            <text x="700" y="97" font-size="12" font-weight="400" fill="#94a3b8">type, page number,</text>
+            <text x="700" y="113" font-size="12" font-weight="400" fill="#94a3b8">source file</text>
 
-            <rect x="820" y="45" width="160" height="72" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
-            <text x="900" y="77">Vector index</text>
-            <text x="900" y="98" font-size="12" font-weight="400" fill="#bae6fd">LlamaIndex</text>
+            <rect x="820" y="45" width="160" height="82" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+            <text x="900" y="76">Embed + index</text>
+            <text x="900" y="97" font-size="12" font-weight="400" fill="#bae6fd">BGE-small embeddings</text>
+            <text x="900" y="113" font-size="12" font-weight="400" fill="#bae6fd">LlamaIndex</text>
           </g>
 
-          <!-- Row 2 boxes -->
           <g font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">
-            <rect x="20"  y="225" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
-            <text x="100" y="257">Ask in chat</text>
-            <text x="100" y="278" font-size="12" font-weight="400" fill="#94a3b8">Gradio interface</text>
+            <rect x="20"  y="235" width="160" height="82" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="100" y="266">Question</text>
+            <text x="100" y="287" font-size="12" font-weight="400" fill="#94a3b8">typed in the</text>
+            <text x="100" y="303" font-size="12" font-weight="400" fill="#94a3b8">chat box</text>
 
-            <rect x="220" y="225" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
-            <text x="300" y="257">Embed question</text>
-            <text x="300" y="278" font-size="12" font-weight="400" fill="#94a3b8">same BGE model</text>
+            <rect x="220" y="235" width="160" height="82" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="300" y="266">Find top 3 pages</text>
+            <text x="300" y="287" font-size="12" font-weight="400" fill="#94a3b8">vector similarity</text>
+            <text x="300" y="303" font-size="12" font-weight="400" fill="#94a3b8">search</text>
 
-            <rect x="420" y="225" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
-            <text x="500" y="257">Find top pages</text>
-            <text x="500" y="278" font-size="12" font-weight="400" fill="#94a3b8">vector search</text>
+            <rect x="420" y="235" width="160" height="82" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="500" y="266">Citation prompt</text>
+            <text x="500" y="287" font-size="12" font-weight="400" fill="#94a3b8">answer only from these</text>
+            <text x="500" y="303" font-size="12" font-weight="400" fill="#94a3b8">pages; cite type + page</text>
 
-            <rect x="620" y="225" width="160" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
-            <text x="700" y="257">Write the answer</text>
-            <text x="700" y="278" font-size="12" font-weight="400" fill="#94a3b8">LLM via Groq</text>
+            <rect x="620" y="235" width="160" height="82" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="700" y="266">Write the answer</text>
+            <text x="700" y="287" font-size="12" font-weight="400" fill="#94a3b8">gpt-oss-20b</text>
+            <text x="700" y="303" font-size="12" font-weight="400" fill="#94a3b8">via Groq</text>
 
-            <rect x="820" y="225" width="160" height="72" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
-            <text x="900" y="257">Answer + page</text>
-            <text x="900" y="278" font-size="12" font-weight="400" fill="#bae6fd">cites the source page</text>
+            <rect x="820" y="235" width="160" height="82" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+            <text x="900" y="266">Answer + evidence</text>
+            <text x="900" y="287" font-size="12" font-weight="400" fill="#bae6fd">citations, similarity,</text>
+            <text x="900" y="303" font-size="12" font-weight="400" fill="#bae6fd">confidence score</text>
           </g>
 
-          <!-- Row arrows -->
           <g stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#ah)">
-            <line x1="182" y1="81" x2="216" y2="81"/>
-            <line x1="382" y1="81" x2="416" y2="81"/>
-            <line x1="582" y1="81" x2="616" y2="81"/>
-            <line x1="782" y1="81" x2="816" y2="81"/>
-            <line x1="182" y1="261" x2="216" y2="261"/>
-            <line x1="382" y1="261" x2="416" y2="261"/>
-            <line x1="582" y1="261" x2="616" y2="261"/>
-            <line x1="782" y1="261" x2="816" y2="261"/>
-            <!-- Index feeds the search -->
-            <path d="M900,119 L900,160 L500,160 L500,221" stroke-dasharray="5 4"/>
+            <line x1="182" y1="86" x2="216" y2="86"/>
+            <line x1="382" y1="86" x2="416" y2="86"/>
+            <line x1="582" y1="86" x2="616" y2="86"/>
+            <line x1="782" y1="86" x2="816" y2="86"/>
+            <line x1="182" y1="276" x2="216" y2="276"/>
+            <line x1="382" y1="276" x2="416" y2="276"/>
+            <line x1="582" y1="276" x2="616" y2="276"/>
+            <line x1="782" y1="276" x2="816" y2="276"/>
+            <path d="M900,129 L900,168 L300,168 L300,231" stroke-dasharray="5 4"/>
           </g>
-          <text x="700" y="153" fill="#7dd3fc" font-size="12" text-anchor="middle">searches the index</text>
+          <text x="600" y="161" fill="#7dd3fc" font-size="12" text-anchor="middle">searches the index</text>
         </svg>
       </div>
     </section>
 
     <section class="mb-12">
-      <h2 class="section-title">Results</h2>
-      <p class="text-gray-300 mb-4">Tested on 11 questions, each with a known answer page.</p>
-      <div class="stats">
-        <div class="stat"><div class="num">100%</div><div class="lbl">Right page in top 5 (Hit Rate@5)</div></div>
-        <div class="stat"><div class="num">95.5%</div><div class="lbl">Recall@5</div></div>
-        <div class="stat"><div class="num">0.87</div><div class="lbl">MRR</div></div>
-        <div class="stat"><div class="num">90.9%</div><div class="lbl">Correct answers (10 of 11)</div></div>
-        <div class="stat"><div class="num">90.9%</div><div class="lbl">Correct citations</div></div>
-        <div class="stat"><div class="num">98.6%</div><div class="lbl">OCR text match on a test scan</div></div>
-        <div class="stat"><div class="num">~0.45 s</div><div class="lbl">Per answer</div></div>
+      <h2 class="section-title">In action</h2>
+      <div class="mb-8">
+        <img class="shot" src="images/pharma-rag-answer.jpg" alt="Chatbot screen: a supplier PDF is classified into 7 document types, and the question about storage temperature is answered with a cited page, similarity scores, and an 80.7% confidence score." loading="lazy">
+        <p class="caption">A question about storage temperature, answered with its source page (Cover Letter, page 1). The left panel shows the document split into 7 document types; the bottom shows the pages used and the confidence score.</p>
+      </div>
+      <div>
+        <img class="shot" src="images/pharma-rag-ambiguous.jpg" alt="Chatbot screen: a vague question about the expiration date is answered for both kits, each with its own cited page." loading="lazy">
+        <p class="caption">A vague question ("What is the expiration date?") with two possible answers. The chatbot lists both kits, each with its own cited page, and shows a lower confidence score (60.8%).</p>
       </div>
     </section>
 
@@ -195,7 +204,7 @@
 
     <section class="mb-12">
       <h2 class="section-title">Built with</h2>
-      <p class="text-gray-300 mb-5">Python, LlamaIndex, Tesseract OCR, BGE embeddings, Groq, Gradio, Google Colab</p>
+      <p class="text-gray-300 mb-5">Python, PyMuPDF, Tesseract OCR, LlamaIndex, BGE-small embeddings, gpt-oss-20b via Groq, Gradio, Google Colab</p>
       <a class="btn" href="https://colab.research.google.com/drive/1Jy3vdXWPsrMxEeoFoGwKtRb2zf9gGShc" target="_blank">📓 View Notebook</a>
     </section>
 
