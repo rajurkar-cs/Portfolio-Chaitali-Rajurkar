@@ -63,6 +63,14 @@
     .btn { display: inline-block; text-decoration: none; font-weight: 600; padding: 0.65rem 1.15rem; border-radius: 6px; border: 2px solid #38bdf8; color: #ffffff; }
     .btn:hover { background: #38bdf8; color: #0f172a; }
     .muted { font-size: 0.9rem; color: #94a3b8; }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 2rem; background: rgba(2, 6, 23, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 88vh; border-radius: 10px; border: 1px solid #334155; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+    .lightbox button { position: absolute; top: 1.25rem; right: 1.25rem; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid #475569; background: #1e293b; color: #ffffff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+    .lightbox button:hover { background: #38bdf8; color: #0f172a; }
+    a.zoom { cursor: zoom-in; display: block; }
   </style>
 </head>
 <body>
@@ -93,7 +101,7 @@
 
     <!-- At a glance -->
     <section class="mb-14">
-      <h2 class="section-title">At a glance</h2>
+      <h2 class="section-title">At a Glance</h2>
       <div class="stats">
         <div class="stat"><div class="num">100%</div><div class="name">Retrieval accuracy</div><div class="lbl">For every test question, the system found the page that holds the answer.</div></div>
         <div class="stat"><div class="num">90.9%</div><div class="name">Answer accuracy</div><div class="lbl">10 of 11 answers were correct and cited the right page.</div></div>
@@ -105,9 +113,9 @@
 
     <!-- Why -->
     <section class="mb-14">
-      <h2 class="section-title">Why it matters</h2>
+      <h2 class="section-title">Why It Matters</h2>
       <p class="lead">
-        A supplier packet bundles cover letters, certificates of quality, packaging specifications and compliance declarations. Some pages are digital, others are scans with no text layer. A routine question, such as a storage temperature or an expiry date, usually has its answer on a single page. In a regulated industry, an answer without a source can't be used, so the system was built around one rule: every answer must cite the page it came from.
+        A supplier packet bundle includes cover letters, certificates of quality, packaging specifications and compliance declarations. Some pages are digital, others are scans with no text layer. A routine question, such as a storage temperature or an expiry date, usually has its answer on a single page. In a regulated industry, an answer without a source can't be used, so the system was built around one rule: every answer must cite the page it came from.
       </p>
     </section>
 
@@ -117,12 +125,12 @@
       <div class="video-wrap">
         <iframe src="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/preview" allow="autoplay; fullscreen" allowfullscreen title="Pharma document chatbot demo video"></iframe>
       </div>
-      <p class="muted mt-2">3 minutes 41 seconds. If the video doesn't load, <a href="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/view" target="_blank" class="text-sky-300 underline">open it in Google Drive</a>.</p>
+      <p class="muted mt-2">Unable to play the video here? <a href="https://drive.google.com/file/d/1UAFrKfWULfR7d0Vc_qrrnJdq1VRjav9W/view" target="_blank" class="text-sky-300 underline">Click here</a>.</p>
     </section>
 
     <!-- How it works -->
     <section class="mb-14">
-      <h2 class="section-title">How it works</h2>
+      <h2 class="section-title">How It Works</h2>
       <p class="lead mb-6">
         On upload, each page is read (with OCR when it is a scan), labeled by document type and indexed. When a question comes in, the three most relevant pages are retrieved and passed to the language model with a single instruction: answer only from these pages, and cite them.
       </p>
@@ -210,28 +218,28 @@
 
     <!-- In action -->
     <section class="mb-14">
-      <h2 class="section-title">In action</h2>
+      <h2 class="section-title">In Action</h2>
       <div class="figure mb-10">
-        <a href="images/pharma-rag-answer.jpg" target="_blank"><img src="images/pharma-rag-answer.jpg" alt="Chatbot screen: the supplier packet classified into seven document types, and a storage-temperature question answered with a cited page and the three source pages listed below." loading="lazy"></a>
+        <a href="images/pharma-rag-answer.jpg" class="zoom"><img src="images/pharma-rag-answer.jpg" alt="Chatbot screen: the supplier packet classified into seven document types, and a storage-temperature question answered with a cited page and the three source pages listed below." loading="lazy"></a>
         <div>
-          <h3>A grounded answer</h3>
+          <h3>A Grounded Answer</h3>
           <p>On upload, the 10-page packet is sorted into seven document types (left). The storage question is answered from the cover letter, and the panel underneath lists the three pages the model consulted, each with its similarity score.</p>
-          <p class="hint">Click the image to view full size.</p>
+          <p class="hint">Click the image to enlarge it.</p>
         </div>
       </div>
       <div class="figure">
-        <a href="images/pharma-rag-ambiguous.jpg" target="_blank"><img src="images/pharma-rag-ambiguous.jpg" alt="Chatbot screen: the question about the expiration date is answered for both kits, each with its own cited page." loading="lazy"></a>
+        <a href="images/pharma-rag-ambiguous.jpg" class="zoom"><img src="images/pharma-rag-ambiguous.jpg" alt="Chatbot screen: the question about the expiration date is answered for both kits, each with its own cited page." loading="lazy"></a>
         <div>
-          <h3>An ambiguous question</h3>
+          <h3>An Ambiguous Question</h3>
           <p>"What is the expiration date?" has two valid answers, because the packet covers two lots. Rather than guess, the chatbot returns both, each with its own citation, and reports lower confidence (60.8% versus 80.7%).</p>
-          <p class="hint">Click the image to view full size.</p>
+          <p class="hint">Click the image to enlarge it.</p>
         </div>
       </div>
     </section>
 
     <!-- Evaluation -->
     <section class="mb-14">
-      <h2 class="section-title">How I tested it</h2>
+      <h2 class="section-title">How I Tested It</h2>
       <p class="lead mb-6">
         I wrote 11 questions about the packet and marked in advance which page holds each answer. That made it possible to score retrieval and answering separately: did the system find the right page, and did the model then answer correctly from it?
       </p>
@@ -251,14 +259,14 @@
       <p class="muted mt-3">The confidence score shown in the app is the average similarity of the retrieved pages. It measures how closely those pages match the question; it is not a probability that the answer is correct.</p>
 
       <div class="callout mt-8">
-        <h3>Testing the test</h3>
+        <h3>Testing the Test</h3>
         <p>The first automated score was 54.5%. Reading the answers one by one showed that most of the "misses" were correct: the checker had rejected a date written in a different format and a pressure given in different units. I rewrote the checker to normalize dates and units (5 MPa = 5,000 kPa = 50 bar) and to verify citations, and the score rose to 90.9%. Fixing the checker, rather than re-scoring by hand, keeps the result reproducible.</p>
       </div>
     </section>
 
     <!-- Miss and next steps -->
     <section class="mb-14">
-      <h2 class="section-title">The one miss, and what comes next</h2>
+      <h2 class="section-title">The One Miss and What Comes Next</h2>
       <p class="lead mb-6">
         Asked where the AKTA ready assemblies are manufactured, the chatbot answered Westborough; the packet says Eysins. The correct page ranked fourth, and only the top three pages reach the model, so it never saw the answer. The fix is in retrieval, not in the model.
       </p>
@@ -274,7 +282,7 @@
 
     <!-- Built with -->
     <section class="mb-12">
-      <h2 class="section-title">Built with</h2>
+      <h2 class="section-title">Built With</h2>
       <p class="lead mb-5">Python · PyMuPDF · Tesseract OCR · LlamaIndex · BGE-small embeddings · gpt-oss-20b via Groq · Gradio · Google Colab</p>
       <p class="muted mb-5">Every model call goes through one wrapper function, so switching from Hugging Face to Groq meant changing a single notebook cell.</p>
       <a class="btn" href="https://colab.research.google.com/drive/1Jy3vdXWPsrMxEeoFoGwKtRb2zf9gGShc" target="_blank">📓 View Notebook</a>
@@ -293,5 +301,27 @@
     &copy; 2026 Chaitali Rajurkar. All rights reserved. | Master of Science in Artificial Intelligence Artifact
   </footer>
 
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <button type="button" id="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById('lightbox'), img = document.getElementById('lightbox-img');
+      function close() { box.classList.remove('open'); document.body.style.overflow = ''; img.src = ''; }
+      document.querySelectorAll('a.zoom').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var inner = a.querySelector('img');
+          img.src = a.getAttribute('href'); img.alt = inner ? inner.alt : '';
+          box.classList.add('open'); document.body.style.overflow = 'hidden';
+        });
+      });
+      document.getElementById('lightbox-close').addEventListener('click', close);
+      box.addEventListener('click', function (e) { if (e.target === box) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+  </script>
 </body>
 </html>

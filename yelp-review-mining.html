@@ -59,14 +59,14 @@
     </section>
 
     <section class="mb-14">
-      <h2 class="section-title">The question</h2>
+      <h2 class="section-title">The Question</h2>
       <p class="lead">
         For a small coffee shop, reviews are the clearest record of what customers like and what drives them away, but no owner reads thousands of them. The project asked two questions: what language separates a poor review from a good one, and what customers talk about regardless of rating. The aim was findings an owner could act on.
       </p>
     </section>
 
     <section class="mb-14">
-      <h2 class="section-title">The pipeline</h2>
+      <h2 class="section-title">The Pipeline</h2>
       <ol class="steps">
         <li><strong>Clean the data.</strong> 7,616 raw reviews, 701 exact duplicates removed. Dates, check-in counts and categories were pulled out of the text with regular expressions, and a shop listed under two spellings was merged.</li>
         <li><strong>Prepare the text.</strong> Lowercasing, tokenizing, stopword removal and lemmatization. Negation words such as "not" and "wasn't" were deliberately kept, because removing them would flip the meaning of a review.</li>
@@ -77,7 +77,7 @@
     </section>
 
     <section class="mb-14">
-      <h2 class="section-title">Finding 1: one theme carries the low ratings</h2>
+      <h2 class="section-title">Finding 1: One Theme Carries the Low Ratings</h2>
       <p class="lead mb-6">LDA grouped the reviews into four themes. Ordering and service appears in about a quarter of all reviews, but in seven out of ten low-rated ones. K-Means, run independently, found a matching cluster with the lowest average rating.</p>
       <div class="panel">
 <svg viewBox="0 0 900 330" width="100%" role="img" aria-label="Share of all reviews versus share of one- and two-star reviews in each LDA theme. Ordering and service: 25.2% of all reviews but 70.4% of low-rated reviews." style="display:block;font-family:Poppins,sans-serif">
@@ -127,7 +127,7 @@
     </section>
 
     <section class="mb-14">
-      <h2 class="section-title">Finding 2: accuracy alone is misleading</h2>
+      <h2 class="section-title">Finding 2: Accuracy Alone Is Misleading</h2>
       <p class="lead mb-6">Nine in ten reviews are positive, so a model that always guesses "high" is already 89.5% accurate. The useful question is how well each model finds the low-rated reviews, and here the models trade off against each other.</p>
       <div class="panel" style="overflow-x: auto;">
         <table class="eval">
@@ -142,13 +142,13 @@
       </div>
       <p class="muted mt-3">Test set of 1,249 reviews (131 low-rated). An owner who wants to see every complaint would choose Naive Bayes; one who wants fewer false alarms would choose the SVM.</p>
       <div class="callout mt-8">
-        <h3>Why keeping "not" mattered</h3>
+        <h3>Why Keeping "Not" Mattered</h3>
         <p>The single strongest predictor of a low rating was the word "not", ahead of "rude", "worst" and "overpriced". A standard stopword list removes it. Keeping negation words was a deliberate cleaning choice, and the model confirmed it.</p>
       </div>
     </section>
 
     <section class="mb-14">
-      <h2 class="section-title">Finding 3: ratings slipped as volume grew</h2>
+      <h2 class="section-title">Finding 3: Ratings Slipped as Volume Grew</h2>
       <p class="lead mb-4">Between 2012 and 2016, reviews per year grew from 183 to over 3,400. Over the same period:</p>
       <ul class="plain">
         <li>The average rating fell from 4.43★ to 4.19★.</li>
@@ -169,13 +169,13 @@
     </section>
 
     <section class="mb-14">
-      <h2 class="section-title">My role</h2>
+      <h2 class="section-title">My Role</h2>
       <p class="lead mb-3">Project coordinator for a team of four. I owned the Python pipeline across every milestone: I directed the analysis, ran and checked each notebook, interpreted the results, and assembled and submitted the reports. The code was written with AI assistance (Claude), which we disclosed in each submission as the course required.</p>
       <p class="muted">Teammates contributed the business-context analysis, model comparison write-ups, case studies and algorithm theory.</p>
     </section>
 
     <section class="mb-12">
-      <h2 class="section-title">Built with</h2>
+      <h2 class="section-title">Built With</h2>
       <p class="lead mb-5">Python · pandas · NLTK · scikit-learn (TF-IDF, logistic regression, Naive Bayes, LinearSVC, K-Means, LDA) · matplotlib · Google Colab</p>
       <a class="btn" href="https://colab.research.google.com/drive/1wkdir3ffz5LEN4Nszg2sfWa6x-pZKVzZ" target="_blank">📓 View Notebook (sentiment model)</a>
     </section>
