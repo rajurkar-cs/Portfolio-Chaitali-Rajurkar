@@ -54,9 +54,29 @@
     }
 
     .portfolio-item h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 0.25rem;
     }
+
+    .portfolio-item .meta {
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 0.9rem;
+    }
+
+    .portfolio-item p {
+      color: #dbe4ee;
+    }
+
+    .portfolio-item .view-btn {
+      display: inline-block; background: #38bdf8; color: #0f172a !important; padding: 0.5rem 1.1rem;
+      border-radius: 6px; font-weight: 600; text-decoration: none !important;
+    }
+    .portfolio-item .view-btn:hover { background: #ffffff; }
 
     .portfolio-item p {
       font-size: 1rem;
@@ -121,7 +141,7 @@
         I specialize in transforming messy data into meaningful outcomes. I have 6+ years of experience, including 4+ years with financial services clients First Republic Bank and JPMorgan Chase, working in SQL, Tableau, and privacy tech. Now finishing an M.S. in Artificial Intelligence, I'm applying Python, AI, and machine learning to build smarter, ethical solutions.
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-        <a href="#portfolio" style="text-decoration: none; border: 2px solid white; color: white; padding: 0.7rem 1rem; border-radius: 6px; font-weight: 600; white-space: nowrap;">📁 View Artifacts</a>
+        <a href="#portfolio" style="text-decoration: none; border: 2px solid white; color: white; padding: 0.7rem 1rem; border-radius: 6px; font-weight: 600; white-space: nowrap;">📁 View Projects</a>
         <a href="#contact" style="text-decoration: none; border: 2px solid white; color: white; padding: 0.7rem 1rem; border-radius: 6px; font-weight: 600; white-space: nowrap;">📧 Connect With Me</a>
         <a href="Chaitali_Rajurkar_Resume.pdf" target="_blank" style="text-decoration: none; border: 2px solid white; color: white; padding: 0.7rem 1rem; border-radius: 6px; font-weight: 600; white-space: nowrap;">📄 Download Resume</a>
       </div>
@@ -156,25 +176,27 @@
 
   <!-- Portfolio Section -->
   <section id="portfolio" class="dark-section">
-    <h2 class="section-title">Portfolio Highlights</h2>
+    <h2 class="section-title">Selected Projects</h2>
 
     <div class="portfolio-item">
-      <h3>⭐ Pharma Document Q&A Chatbot (RAG) – Extern Project, Pfizer Supply Chain Externship</h3>
+      <h3>Pharma Document Q&amp;A Chatbot (RAG)</h3>
+      <p class="meta">Extern project · Pfizer Supply Chain Externship · Apr–Jun 2026</p>
       <p>Ask a question about a pharma supplier document and get an answer you can verify: every response cites the exact page it came from. The chatbot reads digital and scanned PDFs, labels each page by document type, and answers only from the pages it retrieves.</p>
       <p style="margin-top: 0.75rem;"><strong>Results:</strong> on a 10-page supplier packet with 11 test questions, it found the page holding the answer every time and answered 10 of 11 correctly, with the right page cited, in under half a second.</p>
       <p style="margin-top: 0.75rem;"><strong>Built with:</strong> Python, PyMuPDF, Tesseract OCR, LlamaIndex, BGE embeddings, gpt-oss-20b via Groq, Gradio</p>
       <div style="margin-top: 1rem;">
-        <a href="pharma-rag-chatbot.html" style="display: inline-block; background: #38bdf8; color: #0f172a; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; text-decoration: none;">▶ View Project &amp; Demo</a>
+        <a href="pharma-rag-chatbot.html" class="view-btn">View Project →</a>
       </div>
     </div>
 
     <div class="portfolio-item">
-      <h3>☕ What Drives Bad Coffee-Shop Reviews? – Text Mining (Group Project)</h3>
+      <h3>What Drives Bad Coffee-Shop Reviews?</h3>
+      <p class="meta">Text mining · Group project, M.S. in AI · 2026</p>
       <p>Sentiment classification and topic modeling on 6,915 Yelp reviews of 78 Austin coffee shops. One theme, ordering and service, accounts for 70% of one- and two-star reviews while appearing in only a quarter of all reviews.</p>
       <p style="margin-top: 0.75rem;"><strong>Results:</strong> Linear SVM reached 92.2% accuracy against an 89.5% baseline; Naive Bayes caught 88.5% of low-rated reviews. Keeping negation words in cleaning made "not" the strongest predictor of a low rating.</p>
       <p style="margin-top: 0.75rem;"><strong>Built with:</strong> Python, pandas, NLTK, scikit-learn (TF-IDF, Naive Bayes, SVM, K-Means, LDA)</p>
       <div style="margin-top: 1rem;">
-        <a href="yelp-review-mining.html" style="display: inline-block; background: #f59e0b; color: #0f172a; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; text-decoration: none;">☕ View Project</a>
+        <a href="yelp-review-mining.html" class="view-btn">View Project →</a>
       </div>
     </div>
 
