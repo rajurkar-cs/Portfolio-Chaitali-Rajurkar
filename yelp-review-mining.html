@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>What Drives Bad Coffee-Shop Reviews? | Chaitali Rajurkar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background-color: #0f172a; color: #e2e8f0; margin: 0; line-height: 1.7; }
+    header { background: radial-gradient(circle at top right, #9a3412, #0f172a); padding: 4rem 10% 3rem; border-bottom: 2px solid #f59e0b; box-shadow: 0 4px 30px rgba(245, 158, 11, 0.15); }
+    .eyebrow { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: #fcd34d; font-weight: 600; }
+    .section-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; color: #ffffff; }
+    .lead { font-size: 1.05rem; color: #cbd5e1; }
+    .panel { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.5rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+    .stat { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.25rem; }
+    .stat .num { font-size: 2.1rem; font-weight: 700; color: #ffffff; line-height: 1.15; }
+    .stat .name { font-size: 0.95rem; font-weight: 600; color: #fcd34d; margin-top: 0.2rem; }
+    .stat .lbl { font-size: 0.9rem; color: #cbd5e1; margin-top: 0.3rem; line-height: 1.45; }
+    .steps { counter-reset: s; }
+    .steps li { list-style: none; position: relative; padding-left: 2.5rem; margin-bottom: 0.9rem; color: #cbd5e1; }
+    .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 0.1rem; width: 1.7rem; height: 1.7rem; border-radius: 999px; background: #78350f; color: #fde68a; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
+    .steps li strong { color: #ffffff; }
+    table.eval { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+    table.eval th { text-align: left; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: #fcd34d; font-weight: 600; padding: 0.6rem 0.75rem; border-bottom: 1px solid #334155; }
+    table.eval td { padding: 0.75rem; border-bottom: 1px solid #1e293b; color: #cbd5e1; }
+    table.eval td:first-child { color: #ffffff; font-weight: 600; white-space: nowrap; }
+    .callout { border-left: 3px solid #f59e0b; background: rgba(120, 53, 15, 0.2); border-radius: 0 10px 10px 0; padding: 1.1rem 1.25rem; }
+    .callout h3 { font-size: 1.1rem; font-weight: 700; color: #ffffff; margin-bottom: 0.4rem; }
+    .callout p { color: #cbd5e1; }
+    ul.plain { list-style: disc; padding-left: 1.25rem; }
+    ul.plain li { margin-bottom: 0.5rem; color: #cbd5e1; }
+    details summary { cursor: pointer; color: #fcd34d; font-size: 0.9rem; margin-top: 0.75rem; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 600; padding: 0.65rem 1.15rem; border-radius: 6px; border: 2px solid #f59e0b; color: #ffffff; }
+    .btn:hover { background: #f59e0b; color: #0f172a; }
+    .muted { font-size: 0.9rem; color: #94a3b8; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="max-w-5xl mx-auto">
+      <p class="eyebrow mb-3">Text mining · Group project, M.S. in AI · Indiana Wesleyan University · 2026</p>
+      <h1 class="text-4xl md:text-5xl font-bold mb-5 text-white">What Drives Bad Coffee-Shop Reviews?</h1>
+      <p class="text-xl text-amber-100" style="max-width: 46rem;">An analysis of 6,915 Yelp reviews of 78 Austin coffee shops. One theme, ordering and service, accounts for 70% of one- and two-star reviews, while appearing in only a quarter of all reviews.</p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-12">
+
+    <section class="mb-14">
+      <div class="stats">
+        <div class="stat"><div class="num">6,915</div><div class="name">Reviews analyzed</div><div class="lbl">78 Austin coffee shops, 2006–2016, after removing 701 duplicates.</div></div>
+        <div class="stat"><div class="num">70.4%</div><div class="name">Low ratings, one theme</div><div class="lbl">Share of 1–2★ reviews that fall in the ordering and service theme.</div></div>
+        <div class="stat"><div class="num">88.5%</div><div class="name">Low reviews caught</div><div class="lbl">Naive Bayes flagged 116 of the 131 low-rated reviews in the test set.</div></div>
+        <div class="stat"><div class="num">92.2%</div><div class="name">Best accuracy</div><div class="lbl">Linear SVM, against a baseline of 89.5% from always guessing "high".</div></div>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="section-title">The question</h2>
+      <p class="lead">
+        For a small coffee shop, reviews are the clearest record of what customers like and what drives them away, but no owner reads thousands of them. The project asked two questions: what language separates a poor review from a good one, and what customers talk about regardless of rating. The aim was findings an owner could act on.
+      </p>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="section-title">The pipeline</h2>
+      <ol class="steps">
+        <li><strong>Clean the data.</strong> 7,616 raw reviews, 701 exact duplicates removed. Dates, check-in counts and categories were pulled out of the text with regular expressions, and a shop listed under two spellings was merged.</li>
+        <li><strong>Prepare the text.</strong> Lowercasing, tokenizing, stopword removal and lemmatization. Negation words such as "not" and "wasn't" were deliberately kept, because removing them would flip the meaning of a review.</li>
+        <li><strong>Classify sentiment.</strong> Reviews were labeled high (4–5★) or low (1–2★), with 3★ left out. Logistic regression, Naive Bayes and a linear SVM were trained on TF-IDF features, with class weighting for the 9-to-1 imbalance.</li>
+        <li><strong>Find themes.</strong> K-Means clustering and LDA topic modeling, run separately, to see what customers discuss and which themes carry the low ratings.</li>
+        <li><strong>Track change over time.</strong> Monthly volume, average rating and theme share from 2012 to 2016, with anomaly checks on months and on individual reviews.</li>
+      </ol>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="section-title">Finding 1: one theme carries the low ratings</h2>
+      <p class="lead mb-6">LDA grouped the reviews into four themes. Ordering and service appears in about a quarter of all reviews, but in seven out of ten low-rated ones. K-Means, run independently, found a matching cluster with the lowest average rating.</p>
+      <div class="panel">
+<svg viewBox="0 0 900 330" width="100%" role="img" aria-label="Share of all reviews versus share of one- and two-star reviews in each LDA theme. Ordering and service: 25.2% of all reviews but 70.4% of low-rated reviews." style="display:block;font-family:Poppins,sans-serif">
+<rect x="250" y="8" width="12" height="12" rx="3" fill="#4f8ff7"/><text x="268" y="18" font-size="13" fill="#cbd5e1">Share of all reviews</text>
+<rect x="440" y="8" width="12" height="12" rx="3" fill="#e8710a"/><text x="458" y="18" font-size="13" fill="#cbd5e1">Share of 1–2★ reviews</text>
+<line x1="250.0" y1="40" x2="250.0" y2="300" stroke="#334155" stroke-width="1"/><text x="250.0" y="320" font-size="12" fill="#94a3b8" text-anchor="middle">0%</text>
+<line x1="390.0" y1="40" x2="390.0" y2="300" stroke="#334155" stroke-width="1"/><text x="390.0" y="320" font-size="12" fill="#94a3b8" text-anchor="middle">20%</text>
+<line x1="530.0" y1="40" x2="530.0" y2="300" stroke="#334155" stroke-width="1"/><text x="530.0" y="320" font-size="12" fill="#94a3b8" text-anchor="middle">40%</text>
+<line x1="670.0" y1="40" x2="670.0" y2="300" stroke="#334155" stroke-width="1"/><text x="670.0" y="320" font-size="12" fill="#94a3b8" text-anchor="middle">60%</text>
+<line x1="810.0" y1="40" x2="810.0" y2="300" stroke="#334155" stroke-width="1"/><text x="810.0" y="320" font-size="12" fill="#94a3b8" text-anchor="middle">80%</text>
+<text x="0" y="66" font-size="14" font-weight="600" fill="#ffffff">Ordering &amp; service</text><text x="0" y="84" font-size="12" fill="#94a3b8">Theme 0</text>
+<path d="M250,50 h172.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-172.4 z" fill="#4f8ff7"><title>Ordering & service: 25.2% of all reviews</title></path>
+<path d="M250,70 h488.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-488.8 z" fill="#e8710a"><title>Ordering & service: 70.4% of 1–2★ reviews</title></path>
+<text x="434.4" y="63" font-size="12" fill="#cbd5e1">25.2%</text>
+<text x="750.8" y="83" font-size="12" fill="#ffffff" font-weight="700">70.4%</text>
+<text x="0" y="130" font-size="14" font-weight="600" fill="#ffffff">General coffee shop</text><text x="0" y="148" font-size="12" fill="#94a3b8">Theme 2</text>
+<path d="M250,114 h292.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-292.1 z" fill="#4f8ff7"><title>General coffee shop: 42.3% of all reviews</title></path>
+<path d="M250,134 h120.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-120.6 z" fill="#e8710a"><title>General coffee shop: 17.8% of 1–2★ reviews</title></path>
+<text x="554.1" y="127" font-size="12" fill="#cbd5e1">42.3%</text>
+<text x="382.6" y="147" font-size="12" fill="#ffffff" font-weight="400">17.8%</text>
+<text x="0" y="194" font-size="14" font-weight="600" fill="#ffffff">Dessert &amp; drinks</text><text x="0" y="212" font-size="12" fill="#94a3b8">Theme 3</text>
+<path d="M250,178 h111.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-111.5 z" fill="#4f8ff7"><title>Dessert & drinks: 16.5% of all reviews</title></path>
+<path d="M250,198 h44.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-44.3 z" fill="#e8710a"><title>Dessert & drinks: 6.9% of 1–2★ reviews</title></path>
+<text x="373.5" y="191" font-size="12" fill="#cbd5e1">16.5%</text>
+<text x="306.3" y="211" font-size="12" fill="#ffffff" font-weight="400">6.9%</text>
+<text x="0" y="258" font-size="14" font-weight="600" fill="#ffffff">Food &amp; breakfast</text><text x="0" y="276" font-size="12" fill="#94a3b8">Theme 1</text>
+<path d="M250,242 h108.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-108.0 z" fill="#4f8ff7"><title>Food & breakfast: 16.0% of all reviews</title></path>
+<path d="M250,262 h30.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-30.3 z" fill="#e8710a"><title>Food & breakfast: 4.9% of 1–2★ reviews</title></path>
+<text x="370.0" y="255" font-size="12" fill="#cbd5e1">16.0%</text>
+<text x="292.3" y="275" font-size="12" fill="#ffffff" font-weight="400">4.9%</text>
+</svg>
+
+        <details>
+          <summary>Show the numbers as a table</summary>
+          <table class="eval mt-3">
+            <thead><tr><th>Theme</th><th>Share of all reviews</th><th>Share of 1–2★ reviews</th><th>Average rating</th></tr></thead>
+            <tbody>
+              <tr><td>Ordering &amp; service</td><td>25.2%</td><td>70.4%</td><td>3.61★</td></tr>
+              <tr><td>General coffee shop</td><td>42.3%</td><td>17.8%</td><td>4.31★</td></tr>
+              <tr><td>Dessert &amp; drinks</td><td>16.5%</td><td>6.9%</td><td>4.42★</td></tr>
+              <tr><td>Food &amp; breakfast</td><td>16.0%</td><td>4.9%</td><td>4.45★</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+      <p class="muted mt-3">Theme names are interpretations of each topic's top words, not model output.</p>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="section-title">Finding 2: accuracy alone is misleading</h2>
+      <p class="lead mb-6">Nine in ten reviews are positive, so a model that always guesses "high" is already 89.5% accurate. The useful question is how well each model finds the low-rated reviews, and here the models trade off against each other.</p>
+      <div class="panel" style="overflow-x: auto;">
+        <table class="eval">
+          <thead><tr><th>Model</th><th>Accuracy</th><th>Low reviews caught (recall)</th><th>Low flags that were right (precision)</th></tr></thead>
+          <tbody>
+            <tr><td>Always guess "high"</td><td>89.5%</td><td>0%</td><td>n/a</td></tr>
+            <tr><td>Logistic regression</td><td>91.0%</td><td>83%</td><td>55%</td></tr>
+            <tr><td>Naive Bayes</td><td>90.1%</td><td>88.5%</td><td>51.6%</td></tr>
+            <tr><td>Linear SVM</td><td>92.2%</td><td>75.6%</td><td>60.4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted mt-3">Test set of 1,249 reviews (131 low-rated). An owner who wants to see every complaint would choose Naive Bayes; one who wants fewer false alarms would choose the SVM.</p>
+      <div class="callout mt-8">
+        <h3>Why keeping "not" mattered</h3>
+        <p>The single strongest predictor of a low rating was the word "not", ahead of "rude", "worst" and "overpriced". A standard stopword list removes it. Keeping negation words was a deliberate cleaning choice, and the model confirmed it.</p>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="section-title">Finding 3: ratings slipped as volume grew</h2>
+      <p class="lead mb-4">Between 2012 and 2016, reviews per year grew from 183 to over 3,400. Over the same period:</p>
+      <ul class="plain">
+        <li>The average rating fell from 4.43★ to 4.19★.</li>
+        <li>The share of one- and two-star reviews rose from 3.8% to 10.2%.</li>
+        <li>July 2016 stood out with 365 reviews, 22% above its three-month average, spread across 67 of the 78 shops.</li>
+        <li>Lifting the ordering-and-service theme by half a star would raise the overall average by about 0.13★, the clearest single lever for owners.</li>
+      </ul>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="section-title">Limits</h2>
+      <ul class="plain">
+        <li>Only 1 in 10 reviews is negative, so precision on the low class stays modest (52–60%).</li>
+        <li>TF-IDF sees words, not context: "not good" and "good" share a word. A transformer model would read phrases.</li>
+        <li>Three-star reviews were left out of the classifier, and the number of themes was chosen for readability.</li>
+        <li>Yelp reviewers are not a representative sample of all customers, and early years have very few reviews.</li>
+      </ul>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="section-title">My role</h2>
+      <p class="lead mb-3">Project coordinator for a team of four. I owned the Python pipeline across every milestone: I directed the analysis, ran and checked each notebook, interpreted the results, and assembled and submitted the reports. The code was written with AI assistance (Claude), which we disclosed in each submission as the course required.</p>
+      <p class="muted">Team: Minh (business context, data quality, trend insights), Jonas (word-frequency analysis, model comparison, case studies), Dennis (algorithm theory, methodology).</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="section-title">Built with</h2>
+      <p class="lead mb-5">Python · pandas · NLTK · scikit-learn (TF-IDF, logistic regression, Naive Bayes, LinearSVC, K-Means, LDA) · matplotlib · Google Colab</p>
+      <a class="btn" href="https://colab.research.google.com/drive/1wkdir3ffz5LEN4Nszg2sfWa6x-pZKVzZ" target="_blank">📓 View Notebook (sentiment model)</a>
+    </section>
+
+    <div class="text-left mt-10 border-t border-slate-800 pt-6">
+      <a href="index.html" class="text-amber-400 hover:text-white transition duration-200 font-semibold flex items-center gap-2"><span>&larr;</span> Back to Portfolio Home</a>
+    </div>
+  </main>
+
+  <footer class="text-center p-6 border-t border-slate-800 text-sm text-slate-500 bg-slate-900 mt-12">
+    &copy; 2026 Chaitali Rajurkar. All rights reserved. | Master of Science in Artificial Intelligence Artifact
+  </footer>
+</body>
+</html>
